@@ -242,3 +242,27 @@ pub fn render_glb(
 pub fn count_tiles(pattern: &str, panel_w: f64, panel_h: f64, tile_size: f64) -> u32 {
     collect_tiles(pattern, panel_w, panel_h, tile_size).len() as u32
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn tile_counts_match_python_pipeline() {
+        // parity figures from the Python notebook (see README)
+        for (pat, n) in [("diamond", 266), ("hexagonal", 111), ("triangle", 572), ("brick", 133)] {
+            assert_eq!(count_tiles(pat, 200.0, 300.0, 16.0), n, "{pat}");
+        }
+    }
+
+    #[test]
+    fn render_glb_writes_a_valid_glb_header() {
+        let px = [200u8, 40, 40, 255].repeat(16 * 16);
+        let pal = [200u8, 40, 40, 30, 60, 220];
+        let glb = render_glb(&px, 16, 16, 4, "rectangle", 100.0, 100.0, 20.0, 2.0, 4.0, 8.0, 0.55, &pal, false);
+        let word = |i: usize| u32::from_le_bytes([glb[i], glb[i + 1], glb[i + 2], glb[i + 3]]);
+        assert_eq!(&glb[..4], b"glTF");
+        assert_eq!(word(4), 2, "glTF version");
+        assert_eq!(word(8) as usize, glb.len(), "declared length");
+    }
+}

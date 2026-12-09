@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Website links, assets and vendored sg-wasm
+        run: node --test tests/site.test.mjs
+      - name: Cell merging check on the built sg-wasm (pkg-node)
+        run: node sg-wasm/test/merge_check.js
+      - name: sg-wasm unit tests
+        working-directory: sg-wasm
+        run: cargo test
