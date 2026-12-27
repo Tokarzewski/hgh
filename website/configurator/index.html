@@ -202,6 +202,40 @@
     }
     .merge-toggle input { width: 17px; height: 17px; accent-color: var(--ink); cursor: pointer; }
 
+    /* Glass style + painted details + lead profile */
+    .glass-controls {
+      margin-top: 1.1rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--line);
+    }
+    .glass-controls .ctrl-label {
+      margin-bottom: 0.5rem;
+    }
+    .glass-controls select {
+      width: 100%;
+      padding: 0.5rem 0.6rem;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      background: var(--bg);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .glass-controls .range-row {
+      display: flex; align-items: center; gap: 0.6rem;
+      margin-top: 0.5rem;
+    }
+    .glass-controls .range-row input[type="range"] {
+      flex: 1;
+    }
+    .glass-controls .range-row output {
+      min-width: 2.6rem;
+      text-align: right;
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
     @media (min-width: 860px) {
       .config { grid-template-columns: 1fr 1.1fr; align-items: stretch; }
       .controls-grid { grid-template-columns: 1fr 1fr; }
@@ -289,17 +323,54 @@
             </label>
           </div>
 
-          <div>
-            <div class="ctrl-label" data-en="Pattern" data-pl="Wzór">Pattern</div>
-            <div class="pattern-pick">
-              <button class="arrow" id="pat-prev" aria-label="previous pattern">‹</button>
-              <canvas class="swatch-pattern" id="pat-thumb" width="120" height="120"></canvas>
-              <button class="arrow" id="pat-next" aria-label="next pattern">›</button>
+<div>
+              <div class="ctrl-label" data-en="Pattern" data-pl="Wzór">Pattern</div>
+              <div class="pattern-pick">
+                <button class="arrow" id="pat-prev" aria-label="previous pattern">‹</button>
+                <canvas class="swatch-pattern" id="pat-thumb" width="120" height="120"></canvas>
+                <button class="arrow" id="pat-next" aria-label="next pattern">›</button>
+              </div>
+              <p class="note" id="pat-name">Diamond</p>
             </div>
-            <p class="note" id="pat-name">Diamond</p>
+          </div>
+
+          <!-- Glass style + painted details + lead profile -->
+          <div class="glass-controls">
+            <div>
+              <div class="ctrl-label" data-en="Glass style" data-pl="Rodzaj szkła">Glass style</div>
+              <select id="glass-style">
+                <option value="smooth">Smooth opal</option>
+                <option value="water">Water glass (rippled)</option>
+                <option value="cathedral">Cathedral (faceted)</option>
+                <option value="frosted">Frosted (diffused)</option>
+              </select>
+            </div>
+
+            <div style="margin-top: 1rem">
+              <div class="ctrl-label" data-en="Painted details" data-pl="Malowane detale">Painted details</div>
+              <div class="range-row">
+                <input id="paint-amount" type="range" min="0" max="1" value="0.35" step="0.05" />
+                <output id="paint-amount-out">0.35</output>
+              </div>
+              <p class="swatches-hint" data-en="Black paint on top of the glass, like real stained glass"
+                data-pl="Czarna farba na szkle, jak prawdziwy witraż">Black paint on top of the glass, like real stained glass</p>
+            </div>
+
+            <div style="margin-top: 1rem">
+              <div class="ctrl-label" data-en="Lead profile" data-pl="Profil ołowiu">Lead profile</div>
+              <div class="range-row">
+                <span data-en="H-solder" data-pl="Spawanie" style="font-size:0.72rem;color:var(--muted)">Solder swell</span>
+                <input id="lead-swell" type="range" min="0.6" max="2.2" value="1.3" step="0.1" />
+                <output id="lead-swell-out">1.3</output>
+              </div>
+              <div class="range-row" style="margin-top:0.4rem">
+                <span data-en="Came width" data-pl="Szerokość came" style="font-size:0.72rem;color:var(--muted)">Came width</span>
+                <input id="lead-width" type="range" min="0.8" max="2.5" value="1.3" step="0.1" />
+                <output id="lead-width-out">1.3</output>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
     </div>
 
     <!-- Stage — live stained-glass preview, rendered by the WASM pipeline (right) -->
